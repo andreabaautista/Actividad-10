@@ -10,21 +10,23 @@
                 int opcion;
                 int ID;
                 string nombre;
-                Console.WriteLine("MENU");
-                Console.WriteLine("1. Ingrese nuevo estudiante");
-                Console.WriteLine("2. Mostrar estudiantes");
-                Console.WriteLine("3. Salir");
-                opcion = int.Parse(Console.ReadLine());
+                
                 do
                 {
-                    switch (opcion)
+                Console.WriteLine("MENU");
+                Console.WriteLine("1. Ingrese 3 nuevos estudiantes");
+                Console.WriteLine("2. Mostrar estudiante por ID");
+                Console.WriteLine("3. Salir");
+                opcion = int.Parse(Console.ReadLine());
+
+                switch (opcion)
                     {
                         case 1:
                             for (int i = 0; i < 3; i++)
                             {
                                 Console.WriteLine("Ingrese ID de estudiante a ingresar");
                                 ID = int.Parse(Console.ReadLine());
-                                Console.WriteLine("Ingrese el nombre del usuario");
+                                Console.WriteLine("Ingrese el nombre del estudiante");
                                 nombre = Console.ReadLine();
                                 estudiantes.Add(ID, nombre);
                             }
@@ -32,13 +34,15 @@
                             break;
                         case 2:
                             Console.WriteLine("Ingrese el codigo de ID para buscar estudiante");
-                            
-                            
-                      
-                            foreach (var item in estudiantes)
-                            {
-                                Console.WriteLine("ID: " + item.Key + " Nombre: " + item.Value);
-                            }
+                            ID = int.Parse(Console.ReadLine());
+                        if (estudiantes.ContainsKey(ID))
+                        {
+                            Console.WriteLine("Nombre: " + estudiantes[ID]);
+                        }
+                        else
+                        {
+                            Console.WriteLine("No existe ningun estudiante que coincida con el codigo ingresado. ");
+                        }
                             break;
                         case 3:
                             Console.WriteLine("Saliendo...");
